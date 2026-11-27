@@ -52,29 +52,29 @@ public class UIControllerTest : MonoBehaviour
         StartCoroutine(LoadAndPlay(uri));
     }
 
-IEnumerator LoadAndPlay(string uri)
-{
-    using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.MPEG))
+    IEnumerator LoadAndPlay(string uri)
     {
-        yield return www.SendWebRequest();
-
-        if (www.result == UnityWebRequest.Result.ConnectionError || www.result == UnityWebRequest.Result.ProtocolError)
+        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.MPEG))
         {
-            Debug.LogError("Error: " + www.error);
-        }
-        else
-        {
-            AudioClip clip = DownloadHandlerAudioClip.GetContent(www);
-            audioSource.clip = clip;
-            audioSource.Play();
+            yield return www.SendWebRequest();
 
-            Debug.Log("Music Loaded");
-            songTitleLabel.text = uri.Split('\\').Last();
+            if (www.result == UnityWebRequest.Result.ConnectionError || www.result == UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.LogError("Error: " + www.error);
+            }
+            else
+            {
+                AudioClip clip = DownloadHandlerAudioClip.GetContent(www);
+                audioSource.clip = clip;
+                audioSource.Play();
 
-            audioWaveDisplay.SetDisplay();
+                Debug.Log("Music Loaded");
+                songTitleLabel.text = uri.Split('\\').Last();
+
+                audioWaveDisplay.SetDisplay();
+            }
         }
     }
-}
 
     public void OnLoadClicked()
     {
