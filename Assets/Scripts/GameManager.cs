@@ -9,8 +9,11 @@ public class GameManager : MonoBehaviour
     // public static UIManager uiManager;
 
     public static bool waveformIsSet = false;
+    public static ProjectData data;
 
     public UnityEvent<float> offsetChanged;
+    // Audio clip and song title
+    public UnityEvent<AudioClip, string> musicSet;
 
 	private void Awake()
 	{

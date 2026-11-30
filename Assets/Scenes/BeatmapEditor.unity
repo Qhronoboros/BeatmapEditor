@@ -829,7 +829,23 @@ MonoBehaviour:
   waveformMaterial: {fileID: 2100000, guid: 6da0f3dff8e5a8943aac70c5806db71f, type: 2}
   scrollableWaveformMaterial: {fileID: 2100000, guid: cf1d914dbbe6fb646b5b635dad91397e, type: 2}
   audioSource: {fileID: 458788564}
-  skipn: 1
+  skipn: 128
+  zoomScale: 1
+  zoomIndex: 4
+  zoomScales:
+  - 0.1
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1
+  - 1.25
+  - 1.5
+  - 1.75
+  - 2
+  - 2.25
+  - 2.5
+  - 2.75
+  - 3
   listCount: 10000000
 --- !u!1 &537320666
 GameObject:
@@ -1588,6 +1604,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   offsetChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  musicSet:
     m_PersistentCalls:
       m_Calls: []
 --- !u!4 &885825609

@@ -27,6 +27,7 @@ Shader "CustomRenderTexture/WaveformShader"
 
 			int offset, skipn;
             int bufferSize;
+            int zoomAmount;
 
             float4 _Color;
             sampler2D _MainTex;
@@ -34,7 +35,15 @@ Shader "CustomRenderTexture/WaveformShader"
             float4 frag(v2f_customrendertexture IN) : COLOR
             {
                 float verticalCenteredPos = abs(IN.localTexcoord.y - 0.5);
-                float pointHeight = buffer[(IN.localTexcoord.x * _CustomRenderTextureWidth) + offset] / 4.0;
+
+                float pointHeightSum = 0.0;
+                for(int i = 0; i < 1.0 / max(zoomAmount, 0.001); i++)
+                {
+                    pointHeightSum += buffer[(IN.localTexcoord.x * _CustomRenderTextureWidth / zoomAmount) + offset + i] / 4.0;
+                }
+
+                float pointHeight = pointHeightSum * zoomAmount;
+                // float pointHeight = buffer[(IN.localTexcoord.x * _CustomRenderTextureWidth) + offset] / 4.0;
 
                 float stepped = 1.0 - step(pointHeight, verticalCenteredPos);
 

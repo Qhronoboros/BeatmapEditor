@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AudioWaveDisplay : MonoBehaviour {
@@ -21,7 +22,26 @@ public class AudioWaveDisplay : MonoBehaviour {
 		}
 	}
 
-	public int skipn  = 1;
+	public int skipn = 128;
+	public float zoomScale = 1.0f;
+	public int zoomIndex = 4;
+	// Will change this later
+	public List<float> zoomScales = new List<float>()
+	{
+	    0.1f,
+	    0.25f,
+	    0.5f,
+	    0.75f,
+	    1.0f,
+	    1.25f,
+	    1.5f,
+	    1.75f,
+	    2.0f,
+	    2.25f,
+	    2.5f,
+	    2.75f,
+	    3.0f
+	};
 
 	public int listCount = 10000000;
 	
@@ -100,18 +120,39 @@ public class AudioWaveDisplay : MonoBehaviour {
     {
 		waveformMaterial.SetInt("offset", Offset);
 		waveformMaterial.SetInt("skipn", skipn);
+		waveformMaterial.SetFloat("zoomAmount", zoomScale = zoomScales[zoomIndex]);
 
 		// ! Add zoom in and out
-        if (Input.GetKey(KeyCode.LeftArrow))
-            Offset = Mathf.Min(Offset + 5 + skipn, _bufferSize - Screen.width / 2);
+		float scrollWheelValue = Input.GetAxis("Mouse ScrollWheel");
+		
+		if (Input.GetKey(KeyCode.LeftControl))
+        {
+            Debug.Log("Zooming");
+            if (scrollWheelValue < 0)
+                zoomIndex--;
+            else if (scrollWheelValue > 0)
+                zoomIndex++;
+        }
+		else if (Input.GetKey(KeyCode.LeftShift))
+		{
+            Debug.Log("Speed Timeline Move");
+            if (scrollWheelValue < 0)
+                Offset = Mathf.Min(Offset + 600, _bufferSize - Screen.width / 2);
+            else if (scrollWheelValue > 0)
+                Offset = Mathf.Max(Offset - 600, Screen.width / 2);
+		}
+		else
+		{
+            if (scrollWheelValue < 0)
+                Offset = Mathf.Min(Offset + 5 + skipn, _bufferSize - Screen.width / 2);
+            else if (scrollWheelValue > 0)
+                Offset = Mathf.Max(Offset - (5 + skipn), Screen.width / 2);
+		}		
         
-        if (Input.GetKey(KeyCode.RightArrow))
-            Offset = Mathf.Max(Offset - (5 + skipn), Screen.width / 2);
-        
-        if (Input.GetAxis("Mouse ScrollWheel") < 0)
+        if (Input.GetKeyUp(KeyCode.UpArrow))
 			skipn *= 2;
 			
-        if (Input.GetAxis("Mouse ScrollWheel") > 0)
+        if (Input.GetKeyUp(KeyCode.DownArrow))
 			skipn /= 2;
 			
 		if (skipn < 1) skipn = 1;
@@ -120,7 +161,7 @@ public class AudioWaveDisplay : MonoBehaviour {
 		// Debug.Log($"Offset Location: {offset} with value {_samplesMaxed[offset]}");
 	}
     
-	// Value = o to 1 of viewport
+	// Value = 0 to 1 of viewport
     public void SetOffset(float value)
     {
         // Debug.Log((int)(value * _bufferSize));
